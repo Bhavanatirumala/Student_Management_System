@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h4 class="mb-3">{{ action }} Student</h4>
+        <form method="post">
+          {{ form.hidden_tag() }}
+          <div class="row g-3">
+            <div class="col-md-6">
+              {{ form.name.label(class="form-label") }}
+              {{ form.name(class="form-control", placeholder="Full name") }}
+              {% for error in form.name.errors %}
+              <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-3">
+              {{ form.age.label(class="form-label") }}
+              {{ form.age(class="form-control", placeholder="18") }}
+              {% for error in form.age.errors %}
+              <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-3">
+              {{ form.status.label(class="form-label") }}
+              {{ form.status(class="form-select") }}
+              {% for error in form.status.errors %}
+              <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-6">
+              {{ form.email.label(class="form-label") }}
+              {{ form.email(class="form-control", placeholder="email@example.com") }}
+              {% for error in form.email.errors %}
+              <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-6">
+              {{ form.course.label(class="form-label") }}
+              {{ form.course(class="form-control", placeholder="Course name") }}
+              {% for error in form.course.errors %}
+              <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="col-md-6">
+              {{ form.enrollment_date.label(class="form-label") }}
+              {{ form.enrollment_date(class="form-control") }}
+              {% for error in form.enrollment_date.errors %}
+              <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="mt-4 d-flex justify-content-between">
+            <a class="btn btn-outline-secondary" href="{{ url_for('main.list_students') }}">Back</a>
+            <button type="submit" class="btn btn-primary">{{ form.submit.label.text }}</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+
+

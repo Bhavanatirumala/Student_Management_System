@@ -1,0 +1,18 @@
+body {
+  background-color: #f7f8fb;
+}
+
+.card {
+  border: none;
+}
+
+.table th {
+  white-space: nowrap;
+}
+
+.badge {
+  letter-spacing: 0.02em;
+}
+
+
+
